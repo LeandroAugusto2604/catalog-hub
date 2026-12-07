@@ -20,6 +20,7 @@ export type Database = {
           key: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           key: string
@@ -39,6 +40,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -62,6 +64,7 @@ export type Database = {
           quantity: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           order_id: string
@@ -125,6 +128,7 @@ export type Database = {
           updated_at: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           bairro: string
           cep: string
@@ -198,13 +202,14 @@ export type Database = {
           length_cm: number
           name: string
           price: number
-          price_tiers: Json
+          price_tiers: NonNullable<Json>
           sort_order: number
           updated_at: string
           video_url: string | null
           weight_kg: number
           width_cm: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category_id?: string | null
@@ -217,7 +222,7 @@ export type Database = {
           length_cm?: number
           name: string
           price?: number
-          price_tiers?: Json
+          price_tiers?: NonNullable<Json>
           sort_order?: number
           updated_at?: string
           video_url?: string | null
@@ -236,7 +241,7 @@ export type Database = {
           length_cm?: number
           name?: string
           price?: number
-          price_tiers?: Json
+          price_tiers?: NonNullable<Json>
           sort_order?: number
           updated_at?: string
           video_url?: string | null
@@ -259,6 +264,7 @@ export type Database = {
           full_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -280,6 +286,7 @@ export type Database = {
           quote_id: string
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           product_id?: string | null
@@ -324,6 +331,7 @@ export type Database = {
           total: number
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_name: string
@@ -353,6 +361,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
