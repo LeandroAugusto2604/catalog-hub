@@ -1,5 +1,7 @@
-- [x] Ordenar catálogo público pela ordem definida no admin.
-- [x] Trocar texto de pagamento para Finalizando.
-- [x] Proteger criação/status/webhook de pedidos no servidor.
-- [x] Alinhar schema de deploy com as permissões atuais.
-- [x] Verificar tipos, build e avisos de segurança.
+# Roadmap
+
+- [x] Criar estrutura de avaliações (0 a 5 estrelas, comentários e compra verificada) e contagem de vendidos no banco
+- [x] Criar componentes de estrelas e seção de avaliações/comentários
+- [x] Exibir vendidos e avaliações na página do produto e nos cartões da loja
+- [x] Adicionar aba Avaliações no painel admin para ver e apagar comentários (destacando compras verificadas vs. sem pedido)
+- [x] Adicionar testes das regras de validação/formatação e verificar o fluxo completo no navegador

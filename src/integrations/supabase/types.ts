@@ -189,6 +189,55 @@ export type Database = {
         }
         Relationships: []
       }
+      product_reviews: {
+        Row: {
+          author_name: string
+          comment: string
+          created_at: string
+          id: string
+          order_id: string | null
+          product_id: string
+          rating: number
+          verified_purchase: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          author_name: string
+          comment: string
+          created_at?: string
+          id?: string
+          order_id?: string | null
+          product_id: string
+          rating: number
+          verified_purchase?: boolean
+        }
+        Update: {
+          author_name?: string
+          comment?: string
+          created_at?: string
+          id?: string
+          order_id?: string | null
+          product_id?: string
+          rating?: number
+          verified_purchase?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_reviews_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_reviews_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           active: boolean
@@ -410,6 +459,15 @@ export type Database = {
           total: number
         }[]
       }
+      get_product_stats: {
+        Args: { _product_id?: string }
+        Returns: {
+          average_rating: number
+          product_id: string
+          review_count: number
+          sold_count: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -437,6 +495,24 @@ export type Database = {
       set_superfrete_id: {
         Args: { _order_id: string; _sf_id: string; _token: string }
         Returns: boolean
+      }
+      submit_product_review: {
+        Args: {
+          _author_name: string
+          _comment: string
+          _order_number?: number
+          _product_id: string
+          _rating: number
+        }
+        Returns: {
+          author_name: string
+          comment: string
+          created_at: string
+          id: string
+          product_id: string
+          rating: number
+          verified_purchase: boolean
+        }[]
       }
     }
     Enums: {

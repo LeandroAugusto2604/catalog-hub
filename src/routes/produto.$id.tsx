@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { normalizeTiers, unitPriceFor } from "@/lib/pricing";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Play, Plus, Minus, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, Play, Plus, Minus, X, ChevronLeft, ChevronRight, ShoppingBag } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -11,6 +11,14 @@ import { ShareButton } from "@/components/ShareButton";
 import { CartSheet } from "@/components/CartSheet";
 import { useCart, formatBRL } from "@/lib/cart";
 import { ShippingCalculator } from "@/components/ShippingCalculator";
+import { StarDisplay } from "@/components/StarRating";
+import { ProductReviewsSection } from "@/components/ProductReviewsSection";
+import {
+  formatAverageRating,
+  formatSoldCount,
+  type ProductReview,
+  type ProductStats,
+} from "@/lib/reviews";
 import { Toaster, toast } from "sonner";
 
 export const Route = createFileRoute("/produto/$id")({
@@ -52,6 +60,13 @@ function ProductPage() {
   const add = useCart((s) => s.add);
   const [cartOpen, setCartOpen] = useState(false);
   const [product, setProduct] = useState<Product | null>(null);
+  const [stats, setStats] = useState<ProductStats>({
+    product_id: id,
+    sold_count: 0,
+    review_count: 0,
+    average_rating: null,
+  });
+  const [reviews, setReviews] = useState<ProductReview[]>([]);
   const [loading, setLoading] = useState(true);
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
@@ -59,6 +74,29 @@ function ProductPage() {
   const [lens, setLens] = useState<{ x: number; y: number } | null>(null);
   const [lightbox, setLightbox] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
+
+  const loadReviewsAndStats = useCallback(async (productId: string) => {
+    const [statsRes, reviewsRes] = await Promise.all([
+      supabase.rpc("get_product_stats", { _product_id: productId }),
+      supabase
+        .from("product_reviews")
+        .select("id,product_id,author_name,rating,comment,verified_purchase,created_at")
+        .eq("product_id", productId)
+        .order("created_at", { ascending: false }),
+    ]);
+    const row = Array.isArray(statsRes.data) ? statsRes.data[0] : null;
+    setStats(
+      row
+        ? {
+            product_id: row.product_id,
+            sold_count: Number(row.sold_count ?? 0),
+            review_count: Number(row.review_count ?? 0),
+            average_rating: row.average_rating !== null ? Number(row.average_rating) : null,
+          }
+        : { product_id: productId, sold_count: 0, review_count: 0, average_rating: null },
+    );
+    setReviews((reviewsRes.data as ProductReview[]) ?? []);
+  }, []);
 
   useEffect(() => {
     (async () => {
@@ -71,9 +109,12 @@ function ProductPage() {
         .maybeSingle();
       setProduct((data as Product) ?? null);
       setActive(0);
+      if (data) {
+        await loadReviewsAndStats(id);
+      }
       setLoading(false);
     })();
-  }, [id]);
+  }, [id, loadReviewsAndStats]);
 
   const media: Media[] = useMemo(() => {
     if (!product) return [];
@@ -257,6 +298,27 @@ function ProductPage() {
           {/* Informações */}
           <aside className="order-3 lg:sticky lg:top-24 self-start w-full">
             <h1 className="text-2xl font-semibold leading-tight">{product.name}</h1>
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-muted-foreground">
+              <a
+                href="#avaliacoes"
+                className="inline-flex items-center gap-1.5 hover:text-foreground transition"
+              >
+                <StarDisplay rating={stats.average_rating ?? 0} size="sm" />
+                {stats.review_count > 0 ? (
+                  <span>
+                    <strong className="text-foreground">{formatAverageRating(stats.average_rating)}</strong>{" "}
+                    ({stats.review_count} {stats.review_count === 1 ? "avaliação" : "avaliações"})
+                  </span>
+                ) : (
+                  <span>Avaliar produto</span>
+                )}
+              </a>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1 text-foreground/90 font-medium">
+                <ShoppingBag className="h-3.5 w-3.5 text-primary" />
+                {formatSoldCount(stats.sold_count)}
+              </span>
+            </div>
             {(() => {
               const tiers = normalizeTiers(product.price_tiers);
               const unit = unitPriceFor(Number(product.price), tiers, qty);
@@ -367,6 +429,13 @@ function ProductPage() {
             )}
           </aside>
         </div>
+
+        <ProductReviewsSection
+          productId={product.id}
+          reviews={reviews}
+          stats={stats}
+          onChanged={() => loadReviewsAndStats(product.id)}
+        />
       </main>
 
       {/* Tela cheia */}

@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useAuth } from "@/lib/use-auth";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { LogOut, Package, FileText, Home, Loader2, ShieldAlert, CreditCard } from "lucide-react";
+import { LogOut, Package, FileText, Home, Loader2, ShieldAlert, CreditCard, Star } from "lucide-react";
 import { Toaster } from "sonner";
 
 export const Route = createFileRoute("/admin")({
@@ -71,6 +71,7 @@ function AdminLayout() {
   const isProducts = loc.pathname === "/admin" || loc.pathname.startsWith("/admin/products");
   const isQuotes = loc.pathname.startsWith("/admin/quotes");
   const isOrders = loc.pathname.startsWith("/admin/orders");
+  const isReviews = loc.pathname.startsWith("/admin/reviews");
 
   return (
     <div className="min-h-screen">
@@ -99,6 +100,11 @@ function AdminLayout() {
             <Link to="/admin/orders">
               <Button variant={isOrders ? "default" : "ghost"} size="sm" className={isOrders ? "btn-glow border-0" : ""}>
                 <CreditCard className="h-4 w-4 sm:mr-2" /> <span className="hidden sm:inline">Pagos</span>
+              </Button>
+            </Link>
+            <Link to="/admin/reviews">
+              <Button variant={isReviews ? "default" : "ghost"} size="sm" className={isReviews ? "btn-glow border-0" : ""}>
+                <Star className="h-4 w-4 sm:mr-2" /> <span className="hidden sm:inline">Avaliações</span>
               </Button>
             </Link>
             <Link to="/">

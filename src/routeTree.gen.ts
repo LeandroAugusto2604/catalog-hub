@@ -17,6 +17,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminQuotesRouteImport } from './routes/admin.quotes'
+import { Route as AdminReviewsRouteImport } from './routes/admin.reviews'
 import { Route as ApiCreatePaymentRouteImport } from './routes/api.create-payment'
 import { Route as ApiOrderLookupRouteImport } from './routes/api.order-lookup'
 import { Route as ApiSendQuoteEmailRouteImport } from './routes/api.send-quote-email'
@@ -64,6 +65,11 @@ const AdminOrdersRoute = AdminOrdersRouteImport.update({
 const AdminQuotesRoute = AdminQuotesRouteImport.update({
   id: '/quotes',
   path: '/quotes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReviewsRoute = AdminReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
   getParentRoute: () => AdminRoute,
 } as any)
 const ApiCreatePaymentRoute = ApiCreatePaymentRouteImport.update({
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/quotes': typeof AdminQuotesRoute
+  '/admin/reviews': typeof AdminReviewsRoute
   '/api/create-payment': typeof ApiCreatePaymentRoute
   '/api/order-lookup': typeof ApiOrderLookupRoute
   '/api/send-quote-email': typeof ApiSendQuoteEmailRoute
@@ -133,6 +140,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/quotes': typeof AdminQuotesRoute
+  '/admin/reviews': typeof AdminReviewsRoute
   '/api/create-payment': typeof ApiCreatePaymentRoute
   '/api/order-lookup': typeof ApiOrderLookupRoute
   '/api/send-quote-email': typeof ApiSendQuoteEmailRoute
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/quotes': typeof AdminQuotesRoute
+  '/admin/reviews': typeof AdminReviewsRoute
   '/api/create-payment': typeof ApiCreatePaymentRoute
   '/api/order-lookup': typeof ApiOrderLookupRoute
   '/api/send-quote-email': typeof ApiSendQuoteEmailRoute
@@ -172,6 +181,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/admin/orders'
     | '/admin/quotes'
+    | '/admin/reviews'
     | '/api/create-payment'
     | '/api/order-lookup'
     | '/api/send-quote-email'
@@ -189,6 +199,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/admin/orders'
     | '/admin/quotes'
+    | '/admin/reviews'
     | '/api/create-payment'
     | '/api/order-lookup'
     | '/api/send-quote-email'
@@ -207,6 +218,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/admin/orders'
     | '/admin/quotes'
+    | '/admin/reviews'
     | '/api/create-payment'
     | '/api/order-lookup'
     | '/api/send-quote-email'
@@ -292,6 +304,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminQuotesRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/reviews': {
+      id: '/admin/reviews'
+      path: '/reviews'
+      fullPath: '/admin/reviews'
+      preLoaderRoute: typeof AdminReviewsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/api/create-payment': {
       id: '/api/create-payment'
       path: '/api/create-payment'
@@ -354,12 +373,14 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminOrdersRoute: typeof AdminOrdersRoute
   AdminQuotesRoute: typeof AdminQuotesRoute
+  AdminReviewsRoute: typeof AdminReviewsRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminOrdersRoute: AdminOrdersRoute,
   AdminQuotesRoute: AdminQuotesRoute,
+  AdminReviewsRoute: AdminReviewsRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 

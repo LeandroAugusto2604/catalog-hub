@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { normalizeTiers } from "@/lib/pricing";
 import { Link } from "@tanstack/react-router";
-import { Plus, Play } from "lucide-react";
+import { Plus, Play, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart, formatBRL } from "@/lib/cart";
 import { ShareButton } from "@/components/ShareButton";
+import { formatAverageRating, formatSoldCount, type ProductStats } from "@/lib/reviews";
 import { toast } from "sonner";
 
 export interface ProductCardData {
@@ -18,7 +19,13 @@ export interface ProductCardData {
   video_url?: string | null;
 }
 
-export function ProductCard({ product }: { product: ProductCardData }) {
+export function ProductCard({
+  product,
+  stats,
+}: {
+  product: ProductCardData;
+  stats?: ProductStats | undefined;
+}) {
   const add = useCart((s) => s.add);
 
   const images =
@@ -132,6 +139,18 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             {product.name}
           </Link>
         </h3>
+        {stats && (stats.review_count > 0 || stats.sold_count > 0) && (
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
+            {stats.review_count > 0 && (
+              <span className="inline-flex items-center gap-1 text-foreground/90">
+                <Star className="h-3.5 w-3.5 text-primary fill-primary" />
+                {formatAverageRating(stats.average_rating)} ({stats.review_count})
+              </span>
+            )}
+            {stats.review_count > 0 && stats.sold_count > 0 && <span aria-hidden="true">·</span>}
+            {stats.sold_count > 0 && <span>{formatSoldCount(stats.sold_count)}</span>}
+          </div>
+        )}
         {product.description && (
           <p className="text-sm text-muted-foreground line-clamp-2">{product.description}</p>
         )}

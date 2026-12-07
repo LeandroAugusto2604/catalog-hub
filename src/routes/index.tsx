@@ -10,6 +10,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ShareButton } from "@/components/ShareButton";
 import { CartSheet } from "@/components/CartSheet";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
+import type { ProductStats } from "@/lib/reviews";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Toaster } from "sonner";
 
@@ -45,13 +46,14 @@ function Index() {
   const [cartOpen, setCartOpen] = useState(false);
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
+  const [statsByProduct, setStatsByProduct] = useState<Record<string, ProductStats>>({});
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [activeCat, setActiveCat] = useState<string | null>(null);
 
   useEffect(() => {
     (async () => {
-      const [cats, prods] = await Promise.all([
+      const [cats, prods, statsRes] = await Promise.all([
         supabase.from("categories").select("*").order("name"),
         supabase
           .from("products")
@@ -59,9 +61,20 @@ function Index() {
           .eq("active", true)
           .order("sort_order", { ascending: true })
           .order("created_at", { ascending: false }),
+        supabase.rpc("get_product_stats"),
       ]);
       setCategories(cats.data ?? []);
       setProducts((prods.data as Product[]) ?? []);
+      const map: Record<string, ProductStats> = {};
+      for (const row of statsRes.data ?? []) {
+        map[row.product_id] = {
+          product_id: row.product_id,
+          sold_count: Number(row.sold_count ?? 0),
+          review_count: Number(row.review_count ?? 0),
+          average_rating: row.average_rating !== null ? Number(row.average_rating) : null,
+        };
+      }
+      setStatsByProduct(map);
       setLoading(false);
     })();
   }, []);
@@ -169,7 +182,7 @@ function Index() {
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {filtered.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard key={p.id} product={p} stats={statsByProduct[p.id]} />
             ))}
           </div>
         )}
