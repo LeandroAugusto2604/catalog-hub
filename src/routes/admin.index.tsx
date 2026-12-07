@@ -34,6 +34,12 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { formatBRL } from "@/lib/cart";
+import {
+  MAX_VIDEOS,
+  MAX_VIDEO_MB,
+  MAX_VIDEO_SECONDS,
+  normalizeVideos,
+} from "@/lib/videos";
 
 export const Route = createFileRoute("/admin/")({
   head: () => ({
@@ -51,8 +57,6 @@ export const Route = createFileRoute("/admin/")({
 });
 
 const MAX_IMAGES = 5;
-const MAX_VIDEO_SECONDS = 60;
-const MAX_VIDEO_MB = 50;
 
 interface Product {
   id: string;
@@ -62,6 +66,7 @@ interface Product {
   image_url: string | null;
   image_urls: string[] | null;
   video_url: string | null;
+  video_urls: string[] | null;
   category_id: string | null;
   active: boolean;
   sort_order: number;
@@ -82,7 +87,7 @@ interface EditingState {
   description: string;
   price: string;
   image_urls: string[];
-  video_url: string;
+  video_urls: string[];
   category_id: string;
   active: boolean;
   weight_kg: string;
@@ -98,7 +103,7 @@ const empty: EditingState = {
   description: "",
   price: "",
   image_urls: [],
-  video_url: "",
+  video_urls: [],
   category_id: "",
   active: true,
   weight_kg: "0.3",
@@ -153,7 +158,7 @@ function ProductsAdmin() {
       description: p.description ?? "",
       price: String(p.price),
       image_urls: urls,
-      video_url: p.video_url ?? "",
+      video_urls: normalizeVideos(p.video_urls, p.video_url),
       category_id: p.category_id ?? "",
       active: p.active,
       weight_kg: String(p.weight_kg ?? 0.3),
@@ -193,6 +198,10 @@ function ProductsAdmin() {
   };
 
   const uploadVideo = async (file: File) => {
+    if (editing.video_urls.length >= MAX_VIDEOS) {
+      toast.error(`São aceitos no máximo ${MAX_VIDEOS} vídeos por produto`);
+      return;
+    }
     if (file.size > MAX_VIDEO_MB * 1024 * 1024) {
       toast.error(`O vídeo deve ter no máximo ${MAX_VIDEO_MB} MB`);
       return;
@@ -217,13 +226,20 @@ function ProductsAdmin() {
         .upload(path, file, { contentType: file.type || "video/mp4" });
       if (error) throw error;
       const { data } = supabase.storage.from("product-images").getPublicUrl(path);
-      setEditing((e) => ({ ...e, video_url: data.publicUrl }));
+      const url = data.publicUrl;
+      setEditing((e) =>
+        e.video_urls.length >= MAX_VIDEOS ? e : { ...e, video_urls: [...e.video_urls, url] },
+      );
       toast.success("Vídeo enviado");
     } catch (err: any) {
       toast.error(err.message ?? "Falha no envio do vídeo");
     } finally {
       setUploadingVideo(false);
     }
+  };
+
+  const removeVideo = (idx: number) => {
+    setEditing((e) => ({ ...e, video_urls: e.video_urls.filter((_, i) => i !== idx) }));
   };
 
   const removeImage = (idx: number) => {
@@ -243,7 +259,8 @@ function ProductsAdmin() {
         price: Number(editing.price),
         image_url: editing.image_urls[0] ?? null,
         image_urls: editing.image_urls,
-        video_url: editing.video_url || null,
+        video_urls: editing.video_urls,
+        video_url: editing.video_urls[0] ?? null,
         category_id: editing.category_id || null,
         active: editing.active,
         weight_kg: Number(editing.weight_kg) || 0.3,
@@ -514,20 +531,24 @@ function ProductsAdmin() {
                 </p>
               </div>
               <div className="space-y-1.5">
-                <Label>Vídeo demonstrativo (até 1 minuto)</Label>
-                {editing.video_url ? (
-                  <div className="relative rounded-lg overflow-hidden bg-muted">
-                    <video src={editing.video_url} controls className="w-full max-h-52" />
+                <Label>Vídeos demonstrativos (até {MAX_VIDEOS}, 1 minuto cada)</Label>
+                {editing.video_urls.map((url, idx) => (
+                  <div
+                    key={url + idx}
+                    className="relative rounded-lg overflow-hidden bg-muted"
+                  >
+                    <video src={url} controls className="w-full max-h-52" />
                     <button
                       type="button"
-                      onClick={() => setEditing((e) => ({ ...e, video_url: "" }))}
+                      onClick={() => removeVideo(idx)}
                       className="absolute top-1 right-1 h-6 w-6 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center"
-                      aria-label="Remover vídeo"
+                      aria-label={`Remover vídeo ${idx + 1}`}
                     >
                       <X className="h-3 w-3" />
                     </button>
                   </div>
-                ) : (
+                ))}
+                {editing.video_urls.length < MAX_VIDEOS && (
                   <label className="cursor-pointer rounded-lg border-2 border-dashed border-border bg-muted/30 hover:bg-muted flex items-center justify-center gap-2 py-4 text-xs text-muted-foreground">
                     <input
                       type="file"
@@ -544,11 +565,18 @@ function ProductsAdmin() {
                     ) : (
                       <>
                         <Video className="h-4 w-4" />
-                        <span>Enviar vídeo (máx. 1 min, {MAX_VIDEO_MB} MB)</span>
+                        <span>
+                          Enviar vídeo {editing.video_urls.length + 1} de {MAX_VIDEOS} (máx. 1 min,{" "}
+                          {MAX_VIDEO_MB} MB)
+                        </span>
                       </>
                     )}
                   </label>
                 )}
+                <p className="text-[11px] text-muted-foreground">
+                  {editing.video_urls.length}/{MAX_VIDEOS} vídeos · cada vídeo deve ter no máximo 1
+                  minuto
+                </p>
               </div>
               <div className="flex items-center justify-between rounded-lg border border-border p-3">
                 <div>

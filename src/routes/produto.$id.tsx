@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { normalizeTiers, unitPriceFor } from "@/lib/pricing";
+import { normalizeVideos } from "@/lib/videos";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Play, Plus, Minus, X, ChevronLeft, ChevronRight, ShoppingBag } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -51,6 +52,7 @@ interface Product {
   image_url: string | null;
   image_urls: string[] | null;
   video_url: string | null;
+  video_urls: string[] | null;
 }
 
 type Media = { type: "image" | "video"; url: string };
@@ -103,7 +105,7 @@ function ProductPage() {
       setLoading(true);
       const { data } = await supabase
         .from("products")
-        .select("id,name,description,price,price_tiers,image_url,image_urls,video_url")
+        .select("id,name,description,price,price_tiers,image_url,image_urls,video_url,video_urls")
         .eq("id", id)
         .eq("active", true)
         .maybeSingle();
@@ -124,9 +126,10 @@ function ProductPage() {
         : product.image_url
           ? [product.image_url]
           : [];
+    const videos = normalizeVideos(product.video_urls, product.video_url);
     return [
       ...imgs.slice(0, 1).map((url) => ({ type: "image" as const, url })),
-      ...(product.video_url ? [{ type: "video" as const, url: product.video_url }] : []),
+      ...videos.map((url) => ({ type: "video" as const, url })),
       ...imgs.slice(1).map((url) => ({ type: "image" as const, url })),
     ];
 
@@ -202,7 +205,11 @@ function ProductPage() {
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
                 onClick={() => setActive(i)}
-                aria-label={m.type === "video" ? "Vídeo do produto" : `Foto ${i + 1}`}
+                aria-label={
+                  m.type === "video"
+                    ? `Vídeo ${media.slice(0, i).filter((x) => x.type === "video").length + 1} do produto`
+                    : `Foto ${i + 1}`
+                }
                 className={`h-16 w-16 shrink-0 rounded-lg overflow-hidden border-2 transition ${
                   i === active
                     ? "border-primary"

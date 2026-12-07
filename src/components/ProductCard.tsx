@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { normalizeTiers } from "@/lib/pricing";
+import { normalizeVideos } from "@/lib/videos";
 import { Link } from "@tanstack/react-router";
 import { Plus, Play, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ export interface ProductCardData {
   image_url: string | null;
   image_urls?: string[] | null;
   video_url?: string | null;
+  video_urls?: string[] | null;
 }
 
 export function ProductCard({
@@ -35,9 +37,11 @@ export function ProductCard({
         ? [product.image_url]
         : [];
 
+  const videos = normalizeVideos(product.video_urls, product.video_url);
+
   const media: { type: "image" | "video"; url: string }[] = [
     ...images.slice(0, 1).map((url) => ({ type: "image" as const, url })),
-    ...(product.video_url ? [{ type: "video" as const, url: product.video_url }] : []),
+    ...videos.map((url) => ({ type: "video" as const, url })),
     ...images.slice(1).map((url) => ({ type: "image" as const, url })),
   ];
 

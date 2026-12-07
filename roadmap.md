@@ -11,3 +11,4 @@
 - [x] Exibir vendidos e avaliações na página do produto e nos cartões da loja
 - [x] Adicionar aba Avaliações no painel admin para ver e apagar comentários (destacando compras verificadas vs. sem pedido)
 - [x] Adicionar testes das regras de validação/formatação e verificar o fluxo completo no navegador
+- [x] Aceitar até 2 vídeos de no máximo 1 minuto por produto (painel, loja e cartão)

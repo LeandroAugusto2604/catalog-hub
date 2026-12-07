@@ -69,6 +69,7 @@ CREATE TABLE IF NOT EXISTS public.products (
   image_url text,
   image_urls text[] NOT NULL DEFAULT '{}'::text[],
   video_url text,
+  video_urls text[] NOT NULL DEFAULT '{}'::text[],
   category_id uuid REFERENCES public.categories(id) ON DELETE SET NULL,
   active boolean NOT NULL DEFAULT true,
   sort_order integer NOT NULL DEFAULT 0,

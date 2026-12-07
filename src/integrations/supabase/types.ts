@@ -255,6 +255,7 @@ export type Database = {
           sort_order: number
           updated_at: string
           video_url: string | null
+          video_urls: string[]
           weight_kg: number
           width_cm: number
         }
@@ -275,6 +276,7 @@ export type Database = {
           sort_order?: number
           updated_at?: string
           video_url?: string | null
+          video_urls?: string[]
           weight_kg?: number
           width_cm?: number
         }
@@ -294,6 +296,7 @@ export type Database = {
           sort_order?: number
           updated_at?: string
           video_url?: string | null
+          video_urls?: string[]
           weight_kg?: number
           width_cm?: number
         }
