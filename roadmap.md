@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Cancelar a criação de contas de compradores e desfazer a preparação de entrada pelo Google, conforme solicitado
+
 - [x] Criar estrutura de avaliações (0 a 5 estrelas, comentários e compra verificada) e contagem de vendidos no banco
 - [x] Criar componentes de estrelas e seção de avaliações/comentários
 - [x] Exibir vendidos e avaliações na página do produto e nos cartões da loja
