@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { Plus, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart, formatBRL } from "@/lib/cart";
+import { ShareButton } from "@/components/ShareButton";
 import { toast } from "sonner";
 
 export interface ProductCardData {
@@ -39,7 +40,15 @@ export function ProductCard({ product }: { product: ProductCardData }) {
   const cover = images[0];
 
   return (
-    <div className="card-elevated rounded-2xl overflow-hidden flex flex-col group">
+    <div className="card-elevated rounded-2xl overflow-hidden flex flex-col group relative">
+        <div className="absolute right-2 top-2 z-10">
+          <ShareButton
+            compact
+            path={`/produto/${product.id}`}
+            title={product.name}
+            text={`Olha o ${product.name} na TudoTop&LarTech:`}
+          />
+        </div>
         <Link
           to="/produto/$id"
           params={{ id: product.id }}

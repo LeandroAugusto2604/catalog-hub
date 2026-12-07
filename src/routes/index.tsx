@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ShareButton } from "@/components/ShareButton";
 import { CartSheet } from "@/components/CartSheet";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -108,6 +109,11 @@ function Index() {
               Navegue pela loja, monte seu pedido e envie em poucos cliques.
               Respondemos no seu WhatsApp e e-mail.
             </p>
+            <ShareButton
+              className="mt-6 w-56"
+              title="TudoTop&LarTech"
+              text="Olha a loja TudoTop&LarTech:"
+            />
           </div>
 
           {/* Busca */}

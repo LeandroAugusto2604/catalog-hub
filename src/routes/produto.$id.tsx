@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ShareButton } from "@/components/ShareButton";
 import { CartSheet } from "@/components/CartSheet";
 import { useCart, formatBRL } from "@/lib/cart";
 import { ShippingCalculator } from "@/components/ShippingCalculator";
@@ -345,6 +346,12 @@ function ProductPage() {
             >
               Ver meu carrinho
             </Button>
+
+            <ShareButton
+              className="mt-2"
+              title={product.name}
+              text={`Olha o ${product.name} na TudoTop&LarTech:`}
+            />
 
             <div className="mt-5 pt-5 border-t border-border">
               <ShippingCalculator items={[{ product_id: product.id, quantity: 1 }]} />

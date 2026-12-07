@@ -9,36 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as MeuPedidoRouteImport } from './routes/meu-pedido'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as MeuPedidoRouteImport } from './routes/meu-pedido'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as ProdutoIdRouteImport } from './routes/produto.$id'
-import { Route as PedidoIdRouteImport } from './routes/pedido.$id'
-import { Route as ApiShippingQuoteRouteImport } from './routes/api.shipping-quote'
-import { Route as ApiSendQuoteEmailRouteImport } from './routes/api.send-quote-email'
-import { Route as ApiOrderLookupRouteImport } from './routes/api.order-lookup'
-import { Route as ApiCreatePaymentRouteImport } from './routes/api.create-payment'
-import { Route as AdminQuotesRouteImport } from './routes/admin.quotes'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
-import { Route as ApiPublicMercadopagoWebhookRouteImport } from './routes/api/public/mercadopago-webhook'
+import { Route as AdminQuotesRouteImport } from './routes/admin.quotes'
+import { Route as ApiCreatePaymentRouteImport } from './routes/api.create-payment'
+import { Route as ApiOrderLookupRouteImport } from './routes/api.order-lookup'
+import { Route as ApiSendQuoteEmailRouteImport } from './routes/api.send-quote-email'
+import { Route as ApiShippingQuoteRouteImport } from './routes/api.shipping-quote'
+import { Route as PedidoIdRouteImport } from './routes/pedido.$id'
+import { Route as ProdutoIdRouteImport } from './routes/produto.$id'
 import { Route as ApiOrderStatusIdRouteImport } from './routes/api.order-status.$id'
+import { Route as ApiPublicMercadopagoWebhookRouteImport } from './routes/api/public/mercadopago-webhook'
 
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MeuPedidoRoute = MeuPedidoRouteImport.update({
-  id: '/meu-pedido',
-  path: '/meu-pedido',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -46,9 +36,19 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeuPedidoRoute = MeuPedidoRouteImport.update({
+  id: '/meu-pedido',
+  path: '/meu-pedido',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -56,24 +56,19 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
-const ProdutoIdRoute = ProdutoIdRouteImport.update({
-  id: '/produto/$id',
-  path: '/produto/$id',
-  getParentRoute: () => rootRouteImport,
+const AdminOrdersRoute = AdminOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AdminRoute,
 } as any)
-const PedidoIdRoute = PedidoIdRouteImport.update({
-  id: '/pedido/$id',
-  path: '/pedido/$id',
-  getParentRoute: () => rootRouteImport,
+const AdminQuotesRoute = AdminQuotesRouteImport.update({
+  id: '/quotes',
+  path: '/quotes',
+  getParentRoute: () => AdminRoute,
 } as any)
-const ApiShippingQuoteRoute = ApiShippingQuoteRouteImport.update({
-  id: '/api/shipping-quote',
-  path: '/api/shipping-quote',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSendQuoteEmailRoute = ApiSendQuoteEmailRouteImport.update({
-  id: '/api/send-quote-email',
-  path: '/api/send-quote-email',
+const ApiCreatePaymentRoute = ApiCreatePaymentRouteImport.update({
+  id: '/api/create-payment',
+  path: '/api/create-payment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiOrderLookupRoute = ApiOrderLookupRouteImport.update({
@@ -81,20 +76,30 @@ const ApiOrderLookupRoute = ApiOrderLookupRouteImport.update({
   path: '/api/order-lookup',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiCreatePaymentRoute = ApiCreatePaymentRouteImport.update({
-  id: '/api/create-payment',
-  path: '/api/create-payment',
+const ApiSendQuoteEmailRoute = ApiSendQuoteEmailRouteImport.update({
+  id: '/api/send-quote-email',
+  path: '/api/send-quote-email',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminQuotesRoute = AdminQuotesRouteImport.update({
-  id: '/quotes',
-  path: '/quotes',
-  getParentRoute: () => AdminRoute,
+const ApiShippingQuoteRoute = ApiShippingQuoteRouteImport.update({
+  id: '/api/shipping-quote',
+  path: '/api/shipping-quote',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminOrdersRoute = AdminOrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
-  getParentRoute: () => AdminRoute,
+const PedidoIdRoute = PedidoIdRouteImport.update({
+  id: '/pedido/$id',
+  path: '/pedido/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdutoIdRoute = ProdutoIdRouteImport.update({
+  id: '/produto/$id',
+  path: '/produto/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiOrderStatusIdRoute = ApiOrderStatusIdRouteImport.update({
+  id: '/api/order-status/$id',
+  path: '/api/order-status/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicMercadopagoWebhookRoute =
   ApiPublicMercadopagoWebhookRouteImport.update({
@@ -102,11 +107,6 @@ const ApiPublicMercadopagoWebhookRoute =
     path: '/api/public/mercadopago-webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiOrderStatusIdRoute = ApiOrderStatusIdRouteImport.update({
-  id: '/api/order-status/$id',
-  path: '/api/order-status/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -236,25 +236,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/meu-pedido': {
-      id: '/meu-pedido'
-      path: '/meu-pedido'
-      fullPath: '/meu-pedido'
-      preLoaderRoute: typeof MeuPedidoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -264,11 +250,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meu-pedido': {
+      id: '/meu-pedido'
+      path: '/meu-pedido'
+      fullPath: '/meu-pedido'
+      preLoaderRoute: typeof MeuPedidoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -278,32 +278,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/produto/$id': {
-      id: '/produto/$id'
-      path: '/produto/$id'
-      fullPath: '/produto/$id'
-      preLoaderRoute: typeof ProdutoIdRouteImport
-      parentRoute: typeof rootRouteImport
+    '/admin/orders': {
+      id: '/admin/orders'
+      path: '/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AdminOrdersRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/pedido/$id': {
-      id: '/pedido/$id'
-      path: '/pedido/$id'
-      fullPath: '/pedido/$id'
-      preLoaderRoute: typeof PedidoIdRouteImport
-      parentRoute: typeof rootRouteImport
+    '/admin/quotes': {
+      id: '/admin/quotes'
+      path: '/quotes'
+      fullPath: '/admin/quotes'
+      preLoaderRoute: typeof AdminQuotesRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/api/shipping-quote': {
-      id: '/api/shipping-quote'
-      path: '/api/shipping-quote'
-      fullPath: '/api/shipping-quote'
-      preLoaderRoute: typeof ApiShippingQuoteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/send-quote-email': {
-      id: '/api/send-quote-email'
-      path: '/api/send-quote-email'
-      fullPath: '/api/send-quote-email'
-      preLoaderRoute: typeof ApiSendQuoteEmailRouteImport
+    '/api/create-payment': {
+      id: '/api/create-payment'
+      path: '/api/create-payment'
+      fullPath: '/api/create-payment'
+      preLoaderRoute: typeof ApiCreatePaymentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/order-lookup': {
@@ -313,32 +306,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiOrderLookupRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/create-payment': {
-      id: '/api/create-payment'
-      path: '/api/create-payment'
-      fullPath: '/api/create-payment'
-      preLoaderRoute: typeof ApiCreatePaymentRouteImport
+    '/api/send-quote-email': {
+      id: '/api/send-quote-email'
+      path: '/api/send-quote-email'
+      fullPath: '/api/send-quote-email'
+      preLoaderRoute: typeof ApiSendQuoteEmailRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/quotes': {
-      id: '/admin/quotes'
-      path: '/quotes'
-      fullPath: '/admin/quotes'
-      preLoaderRoute: typeof AdminQuotesRouteImport
-      parentRoute: typeof AdminRoute
+    '/api/shipping-quote': {
+      id: '/api/shipping-quote'
+      path: '/api/shipping-quote'
+      fullPath: '/api/shipping-quote'
+      preLoaderRoute: typeof ApiShippingQuoteRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/orders': {
-      id: '/admin/orders'
-      path: '/orders'
-      fullPath: '/admin/orders'
-      preLoaderRoute: typeof AdminOrdersRouteImport
-      parentRoute: typeof AdminRoute
+    '/pedido/$id': {
+      id: '/pedido/$id'
+      path: '/pedido/$id'
+      fullPath: '/pedido/$id'
+      preLoaderRoute: typeof PedidoIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/api/public/mercadopago-webhook': {
-      id: '/api/public/mercadopago-webhook'
-      path: '/api/public/mercadopago-webhook'
-      fullPath: '/api/public/mercadopago-webhook'
-      preLoaderRoute: typeof ApiPublicMercadopagoWebhookRouteImport
+    '/produto/$id': {
+      id: '/produto/$id'
+      path: '/produto/$id'
+      fullPath: '/produto/$id'
+      preLoaderRoute: typeof ProdutoIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/order-status/$id': {
@@ -346,6 +339,13 @@ declare module '@tanstack/react-router' {
       path: '/api/order-status/$id'
       fullPath: '/api/order-status/$id'
       preLoaderRoute: typeof ApiOrderStatusIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mercadopago-webhook': {
+      id: '/api/public/mercadopago-webhook'
+      path: '/api/public/mercadopago-webhook'
+      fullPath: '/api/public/mercadopago-webhook'
+      preLoaderRoute: typeof ApiPublicMercadopagoWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
