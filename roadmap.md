@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Restringir avaliações públicas aos produtos ativos e preservar consulta administrativa
+- [x] Restringir listagem das fotos ao administrador, mantendo os links públicos da loja
+- [x] Verificar as duas correções e atualizar os avisos selecionados
+
 - [x] Cancelar a criação de contas de compradores e desfazer a preparação de entrada pelo Google, conforme solicitado
 
 - [x] Criar estrutura de avaliações (0 a 5 estrelas, comentários e compra verificada) e contagem de vendidos no banco

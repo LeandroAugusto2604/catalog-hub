@@ -15,6 +15,20 @@
       "when": 1796613370597,
       "tag": "0001_product_reviews_and_sales_stats",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796614388119,
+      "tag": "0002_restrict_review_visibility_and_product_file_listing",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796614461375,
+      "tag": "0003_protect_private_review_order_links",
+      "breakpoints": true
     }
   ]
 }
